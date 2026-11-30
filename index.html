@@ -1,3 +1,6 @@
+
+index.html
+100%
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -92,12 +95,12 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-xl font-bold tracking-tight">SIM-JADWAL SMAN 1 MANONJAYA</h1>
+                            <h1 id="headerSchoolTitle" class="text-lg sm:text-xl font-bold tracking-tight">SIM-JADWAL SMAN 1 MANONJAYA</h1>
                             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                 Kurikulum Merdeka
                             </span>
                         </div>
-                        <p class="text-xs text-slate-300">Kab. Tasikmalaya • Tahun Pelajaran 2026/2027 • 36 Rombel • 110 Tenaga Pendidik • 10 JP/Hari</p>
+                        <p id="headerSchoolSubtitle" class="text-xs text-slate-300">Kab. Tasikmalaya • NPSN: 20210772 • Tahun Pelajaran 2026/2027 • 36 Rombel • 110 Tenaga Pendidik</p>
                     </div>
                 </div>
 
@@ -128,8 +131,8 @@
     <!-- Kop Surat Khusus Print -->
     <div class="hidden print-only text-center border-b-2 border-slate-800 pb-3 mb-4 px-6 pt-4">
         <h2 class="text-lg font-bold uppercase">Pemerintah Daerah Provinsi Jawa Barat - Dinas Pendidikan</h2>
-        <h1 class="text-xl font-extrabold uppercase">SMAN 1 MANONJAYA Kab. Tasikmalaya</h1>
-        <p class="text-xs text-slate-600">Jl. Raya Manonjaya No. 1, Kab. Tasikmalaya • Jadwal Pelajaran Resmi Kurikulum Merdeka (06.30 – 15.15 WIB)</p>
+        <h1 id="printKopSchoolName" class="text-xl font-extrabold uppercase">SMAN 1 MANONJAYA Kab. Tasikmalaya</h1>
+        <p id="printKopSchoolMeta" class="text-xs text-slate-600">NPSN: 20210772 • Jl. Raya Manonjaya No. 1, Kab. Tasikmalaya • Jadwal Pelajaran Resmi Kurikulum Merdeka (06.30 – 15.15 WIB)</p>
     </div>
 
     <!-- Konten Utama -->
@@ -140,6 +143,10 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <!-- Navigasi Tab Mode Tampilan -->
                 <div class="flex flex-wrap gap-2" role="tablist">
+                    <button onclick="switchTab('identitas')" id="tab-identitas" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-school"></i>
+                        <span>Identitas Sekolah</span>
+                    </button>
                     <button onclick="switchTab('kelas')" id="tab-kelas" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm">
                         <i class="fa-solid fa-chalkboard-user"></i>
                         <span id="tabKelasLabel">Jadwal per Kelas (36)</span>
@@ -473,20 +480,152 @@
                     <div class="grid grid-cols-2 gap-8 text-xs text-slate-800">
                         <div>
                             <p>Mengetahui,</p>
-                            <p class="font-bold">Kepala SMAN 1 MANONJAYA</p>
+                            <p id="printAttPrincipalRole" class="font-bold">Kepala SMAN 1 MANONJAYA</p>
                             <div class="h-16"></div>
-                            <p class="font-bold underline">Dr. H. Ahmad Sanusi, M.Pd.</p>
-                            <p>NIP. 19720514 199802 1 003</p>
+                            <p id="printAttPrincipalName" class="font-bold underline">Dr. H. Ahmad Sanusi, M.Pd.</p>
+                            <p id="printAttPrincipalNip">NIP. 19720514 199802 1 003</p>
                         </div>
                         <div class="text-right">
                             <p id="printSignDate">Tasikmalaya, -</p>
                             <p class="font-bold">Guru Piket / Wakasek Kurikulum</p>
                             <div class="h-16"></div>
-                            <p class="font-bold underline">( .................................................... )</p>
-                            <p>NIP. ............................................</p>
+                            <p id="printAttWakasekName" class="font-bold underline">Drs. H. Dedi Suryadi, M.Pd.</p>
+                            <p id="printAttWakasekNip">NIP. 19750817 200003 1 004</p>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- VIEW 0: IDENTITAS SEKOLAH & PEJABAT STRUKTURAL -->
+        <section id="view-identitas" class="hidden space-y-5">
+            <!-- Kartu Ringkasan Profil Satuan Pendidikan -->
+            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl text-amber-300 flex-shrink-0">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="idCardNpsnBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-400/20 text-amber-200 border border-amber-400/30">
+                                NPSN: 20210772
+                            </span>
+                            <span id="idCardYearBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                                Tahun Pelajaran 2026/2027
+                            </span>
+                        </div>
+                        <h2 id="idCardSchoolName" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5">SMAN 1 MANONJAYA</h2>
+                        <p id="idCardSchoolAddress" class="text-xs sm:text-sm text-slate-300 mt-0.5">Jl. Raya Manonjaya No. 1, Kab. Tasikmalaya • Provinsi Jawa Barat</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Kepala Sekolah</div>
+                        <div id="idCardPrincipalName" class="font-bold text-white text-sm mt-0.5">Dr. H. Ahmad Sanusi, M.Pd.</div>
+                        <div id="idCardPrincipalNip" class="font-mono text-[11px] text-amber-200">NIP. 19720514 199802 1 003</div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Wakasek Bidang Kurikulum</div>
+                        <div id="idCardWakasekName" class="font-bold text-white text-sm mt-0.5">Drs. H. Dedi Suryadi, M.Pd.</div>
+                        <div id="idCardWakasekNip" class="font-mono text-[11px] text-emerald-200">NIP. 19750817 200003 1 004</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Pengaturan Identitas Sekolah, Kepala Sekolah & Wakasek Kurikulum -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/70">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Formulir Identitas Satuan Pendidikan & Pengesahan Dokumen</h3>
+                        <p class="text-xs text-slate-500">Data ini otomatis digunakan pada kop surat resmi, tanda tangan jadwal pelajaran, berita acara piket, dan ekspor PDF.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-database"></i> Tersimpan di IndexedDB
+                    </span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); saveSchoolIdentityForm();" class="p-5 sm:p-6 space-y-6">
+                    <!-- Bagian 1: Data Satuan Pendidikan -->
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-school"></i>
+                            <span>1. Data Utama Satuan Pendidikan</span>
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label for="inputSchoolName" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Sekolah <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputSchoolName" required placeholder="Contoh: SMAN 1 MANONJAYA" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="inputSchoolNpsn" class="block text-xs font-bold text-slate-700 mb-1.5">NPSN (Nomor Pokok Sekolah Nasional) <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputSchoolNpsn" required maxlength="12" placeholder="Contoh: 20210772" class="w-full text-sm font-mono font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="inputSchoolAddress" class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Lengkap Sekolah</label>
+                                <input type="text" id="inputSchoolAddress" placeholder="Contoh: Jl. Raya Manonjaya No. 1, Kec. Manonjaya" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="inputSchoolRegency" class="block text-xs font-bold text-slate-700 mb-1.5">Kabupaten / Kota</label>
+                                <input type="text" id="inputSchoolRegency" placeholder="Contoh: Kab. Tasikmalaya" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="inputSchoolYear" class="block text-xs font-bold text-slate-700 mb-1.5">Tahun Pelajaran Aktif</label>
+                                <input type="text" id="inputSchoolYear" placeholder="Contoh: 2026/2027" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="inputSchoolAuthority" class="block text-xs font-bold text-slate-700 mb-1.5">Instansi Pembina / Kop Atas</label>
+                                <input type="text" id="inputSchoolAuthority" placeholder="Contoh: Pemerintah Daerah Provinsi Jawa Barat • Dinas Pendidikan" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Bagian 2: Kepala Sekolah & Wakasek Kurikulum -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Kepala Sekolah -->
+                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200 space-y-3.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-user-tie text-brand-600"></i>
+                                <span>2. Kepala Sekolah</span>
+                            </h4>
+                            <div>
+                                <label for="inputPrincipalName" class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Sekolah & Gelar <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputPrincipalName" required placeholder="Contoh: Dr. H. Ahmad Sanusi, M.Pd." class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="inputPrincipalNip" class="block text-xs font-bold text-slate-700 mb-1">NIP Kepala Sekolah <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputPrincipalNip" required placeholder="Contoh: 19720514 199802 1 003" class="w-full text-sm font-mono bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Wakasek Kurikulum -->
+                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200 space-y-3.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-user-graduate text-emerald-600"></i>
+                                <span>3. Wakil Kepala Sekolah Bidang Kurikulum</span>
+                            </h4>
+                            <div>
+                                <label for="inputWakasekName" class="block text-xs font-bold text-slate-700 mb-1">Nama Wakasek Kurikulum & Gelar <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputWakasekName" required placeholder="Contoh: Drs. H. Dedi Suryadi, M.Pd." class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="inputWakasekNip" class="block text-xs font-bold text-slate-700 mb-1">NIP Wakasek Kurikulum <span class="text-rose-600">*</span></label>
+                                <input type="text" id="inputWakasekNip" required placeholder="Contoh: 19750817 200003 1 004" class="w-full text-sm font-mono bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                        <button type="button" onclick="resetSchoolIdentityDefault()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Kembalikan Default SMAN 1 Manonjaya
+                        </button>
+                        <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition-colors">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Identitas Sekolah</span>
+                        </button>
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -697,7 +836,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>© 2026 Sistem Informasi Akademik SMAN 1 MANONJAYA Kab. Tasikmalaya • Kurikulum Merdeka</p>
+            <p id="footerSchoolInfo">© 2026 Sistem Informasi Akademik SMAN 1 MANONJAYA Kab. Tasikmalaya (NPSN: 20210772) • Kurikulum Merdeka</p>
             <p>Jam Efektif: 06.30 – 15.15 WIB (Istirahat: 10.00 – 10.30 WIB)</p>
         </div>
     </footer>
@@ -1387,6 +1526,20 @@
         let attendanceData = {};
         let teacherDutiesData = {};
 
+        const DEFAULT_SCHOOL_IDENTITY = {
+            name: 'SMAN 1 MANONJAYA',
+            npsn: '20210772',
+            address: 'Jl. Raya Manonjaya No. 1, Kec. Manonjaya',
+            regency: 'Kab. Tasikmalaya',
+            academicYear: '2026/2027',
+            authority: 'Pemerintah Daerah Provinsi Jawa Barat • Dinas Pendidikan',
+            principalName: 'Dr. H. Ahmad Sanusi, M.Pd.',
+            principalNip: '19720514 199802 1 003',
+            wakasekName: 'Drs. H. Dedi Suryadi, M.Pd.',
+            wakasekNip: '19750817 200003 1 004'
+        };
+        let schoolIdentity = { ...DEFAULT_SCHOOL_IDENTITY };
+
         let attFilterDate = new Date().toISOString().split('T')[0];
         let attFilterDay = 'Senin';
         let attFilterJP = 'all';
@@ -1463,6 +1616,7 @@
         function saveAttendanceToStorage() { idbSet('attendanceData', attendanceData); }
         function saveKetentuanToStorage() { idbSet('teacherDutiesData', teacherDutiesData); }
         function saveDailyTimeSlotsToStorage() { idbSet('dailyTimeSlots', dailyTimeSlots); }
+        function saveSchoolIdentityToStorage() { idbSet('schoolIdentity', schoolIdentity); }
 
         function generateConflictFreeSchedule() {
             const newSchedule = {};
@@ -1581,6 +1735,11 @@
 
         async function initAppFromIndexedDB() {
             try {
+                const savedIdentity = await idbGet('schoolIdentity');
+                if (savedIdentity && typeof savedIdentity === 'object') {
+                    schoolIdentity = { ...DEFAULT_SCHOOL_IDENTITY, ...savedIdentity };
+                }
+
                 const savedTeachers = await idbGet('teachersData');
                 if (Array.isArray(savedTeachers) && savedTeachers.length > 0) {
                     TEACHERS.length = 0;
@@ -1634,10 +1793,120 @@
                 selectedTeacherCode = TEACHERS[0]?.code || 'G01';
             }
 
+            applySchoolIdentityToUI();
             updateDynamicCounters();
             renderContextualFilter();
             updateClockAndLiveStatus();
             refreshActiveView();
+        }
+
+        /**
+         * ============================================================================
+         * VIEW 0: IDENTITAS SEKOLAH & PEJABAT STRUKTURAL
+         * ============================================================================
+         */
+        function applySchoolIdentityToUI() {
+            const id = schoolIdentity || DEFAULT_SCHOOL_IDENTITY;
+            const fullSchoolTitle = `${id.name} ${id.regency}`.trim();
+
+            const headerTitle = document.getElementById('headerSchoolTitle');
+            const headerSub = document.getElementById('headerSchoolSubtitle');
+            const footerInfo = document.getElementById('footerSchoolInfo');
+            const printKopName = document.getElementById('printKopSchoolName');
+            const printKopMeta = document.getElementById('printKopSchoolMeta');
+
+            if (headerTitle) headerTitle.textContent = `SIM-JADWAL ${id.name}`;
+            if (headerSub) headerSub.textContent = `${id.regency} • NPSN: ${id.npsn} • Tahun Pelajaran ${id.academicYear} • ${CLASSES.length} Rombel • ${TEACHERS.length} Tenaga Pendidik`;
+            if (footerInfo) footerInfo.textContent = `© 2026 Sistem Informasi Akademik ${fullSchoolTitle} (NPSN: ${id.npsn}) • Kurikulum Merdeka`;
+            if (printKopName) printKopName.textContent = fullSchoolTitle;
+            if (printKopMeta) printKopMeta.textContent = `NPSN: ${id.npsn} • ${id.address}, ${id.regency} • Jadwal Pelajaran Resmi Kurikulum Merdeka`;
+
+            const pRole = document.getElementById('printAttPrincipalRole');
+            const pName = document.getElementById('printAttPrincipalName');
+            const pNip = document.getElementById('printAttPrincipalNip');
+            const wName = document.getElementById('printAttWakasekName');
+            const wNip = document.getElementById('printAttWakasekNip');
+            if (pRole) pRole.textContent = `Kepala ${id.name}`;
+            if (pName) pName.textContent = id.principalName;
+            if (pNip) pNip.textContent = `NIP. ${id.principalNip}`;
+            if (wName) wName.textContent = id.wakasekName;
+            if (wNip) wNip.textContent = `NIP. ${id.wakasekNip}`;
+
+            // Update kartu ringkasan pada tab Identitas Sekolah
+            const cardNpsn = document.getElementById('idCardNpsnBadge');
+            const cardYear = document.getElementById('idCardYearBadge');
+            const cardName = document.getElementById('idCardSchoolName');
+            const cardAddr = document.getElementById('idCardSchoolAddress');
+            const cardPName = document.getElementById('idCardPrincipalName');
+            const cardPNip = document.getElementById('idCardPrincipalNip');
+            const cardWName = document.getElementById('idCardWakasekName');
+            const cardWNip = document.getElementById('idCardWakasekNip');
+
+            if (cardNpsn) cardNpsn.textContent = `NPSN: ${id.npsn}`;
+            if (cardYear) cardYear.textContent = `Tahun Pelajaran ${id.academicYear}`;
+            if (cardName) cardName.textContent = id.name;
+            if (cardAddr) cardAddr.textContent = `${id.address}, ${id.regency} • ${id.authority}`;
+            if (cardPName) cardPName.textContent = id.principalName;
+            if (cardPNip) cardPNip.textContent = `NIP. ${id.principalNip}`;
+            if (cardWName) cardWName.textContent = id.wakasekName;
+            if (cardWNip) cardWNip.textContent = `NIP. ${id.wakasekNip}`;
+        }
+
+        function renderIdentitasView() {
+            const id = schoolIdentity || DEFAULT_SCHOOL_IDENTITY;
+            applySchoolIdentityToUI();
+            const setVal = (elId, val) => {
+                const el = document.getElementById(elId);
+                if (el) el.value = val || '';
+            };
+            setVal('inputSchoolName', id.name);
+            setVal('inputSchoolNpsn', id.npsn);
+            setVal('inputSchoolAddress', id.address);
+            setVal('inputSchoolRegency', id.regency);
+            setVal('inputSchoolYear', id.academicYear);
+            setVal('inputSchoolAuthority', id.authority);
+            setVal('inputPrincipalName', id.principalName);
+            setVal('inputPrincipalNip', id.principalNip);
+            setVal('inputWakasekName', id.wakasekName);
+            setVal('inputWakasekNip', id.wakasekNip);
+        }
+
+        function saveSchoolIdentityForm() {
+            const name = document.getElementById('inputSchoolName')?.value.trim();
+            const npsn = document.getElementById('inputSchoolNpsn')?.value.trim();
+            const principalName = document.getElementById('inputPrincipalName')?.value.trim();
+            const principalNip = document.getElementById('inputPrincipalNip')?.value.trim();
+            const wakasekName = document.getElementById('inputWakasekName')?.value.trim();
+            const wakasekNip = document.getElementById('inputWakasekNip')?.value.trim();
+
+            if (!name || !npsn || !principalName || !principalNip || !wakasekName || !wakasekNip) {
+                showToast('Harap lengkapi Nama Sekolah, NPSN, Kepala Sekolah, dan Wakasek Kurikulum beserta NIP.', 'error');
+                return;
+            }
+
+            schoolIdentity = {
+                name,
+                npsn,
+                address: document.getElementById('inputSchoolAddress')?.value.trim() || DEFAULT_SCHOOL_IDENTITY.address,
+                regency: document.getElementById('inputSchoolRegency')?.value.trim() || DEFAULT_SCHOOL_IDENTITY.regency,
+                academicYear: document.getElementById('inputSchoolYear')?.value.trim() || DEFAULT_SCHOOL_IDENTITY.academicYear,
+                authority: document.getElementById('inputSchoolAuthority')?.value.trim() || DEFAULT_SCHOOL_IDENTITY.authority,
+                principalName,
+                principalNip,
+                wakasekName,
+                wakasekNip
+            };
+
+            saveSchoolIdentityToStorage();
+            applySchoolIdentityToUI();
+            showToast('Identitas Sekolah, Kepala Sekolah & Wakasek Kurikulum berhasil disimpan ke IndexedDB!', 'success');
+        }
+
+        function resetSchoolIdentityDefault() {
+            schoolIdentity = { ...DEFAULT_SCHOOL_IDENTITY };
+            saveSchoolIdentityToStorage();
+            renderIdentitasView();
+            showToast('Identitas sekolah dikembalikan ke data default SMAN 1 MANONJAYA.', 'info');
         }
 
         function updateDynamicCounters() {
@@ -1762,7 +2031,7 @@
          */
         function switchTab(tabName) {
             currentTab = tabName;
-            const tabs = ['kelas', 'guru', 'direktori', 'kehadiran', 'posisi', 'ketentuan', 'editjp'];
+            const tabs = ['identitas', 'kelas', 'guru', 'direktori', 'kehadiran', 'posisi', 'ketentuan', 'editjp'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 const view = document.getElementById(`view-${t}`);
@@ -1786,7 +2055,8 @@
         }
 
         function refreshActiveView() {
-            if (currentTab === 'kelas') renderClassSchedule();
+            if (currentTab === 'identitas') renderIdentitasView();
+            else if (currentTab === 'kelas') renderClassSchedule();
             else if (currentTab === 'guru') renderTeacherSchedule();
             else if (currentTab === 'direktori') {
                 renderTeacherDirectory();
@@ -1801,9 +2071,10 @@
             const container = document.getElementById('filterArea');
             if (!container) return;
 
-            if (currentTab === 'kelas') {
-                const levels = ['X', 'XI', 'XII'];
-                const levelButtons = levels.map(lvl => {
+            if (currentTab === 'identitas') {
+                container.innerHTML = `<span class="text-xs text-slate-600 font-medium"><i class="fa-solid fa-building-columns text-brand-600 mr-1.5"></i>Pengaturan profil resmi satuan pendidikan, Kepala Sekolah, dan Wakasek Kurikulum untuk kop surat & laporan PDF.</span>`;
+            } else if (currentTab === 'kelas') {
+                const levelButtons = ['X', 'XI', 'XII'].map(lvl => {
                     const active = selectedClassLevelFilter === lvl;
                     return `<button onclick="selectedClassLevelFilter='${lvl}'; const first=CLASSES.find(c=>c.id.startsWith('${lvl}-')); if(first) selectedClassId=first.id; renderContextualFilter(); renderClassSchedule();" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Kelas ${lvl}</button>`;
                 }).join('');
@@ -3494,11 +3765,12 @@
         }
 
         function getPdfLetterheadHtml(docTitle, docSub) {
+            const id = schoolIdentity || DEFAULT_SCHOOL_IDENTITY;
             return `
                 <div class="border-b-2 border-slate-900 pb-3 mb-4 text-center">
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Pemerintah Daerah Provinsi Jawa Barat • Dinas Pendidikan</div>
-                    <div class="text-lg font-extrabold uppercase text-slate-900">SMAN 1 MANONJAYA KAB. TASIKMALAYA</div>
-                    <div class="text-[11px] text-slate-600">Jl. Raya Manonjaya No. 1, Kab. Tasikmalaya • Kurikulum Merdeka Tahun Pelajaran 2026/2027</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-700">${id.authority}</div>
+                    <div class="text-lg font-extrabold uppercase text-slate-900">${id.name} ${id.regency}</div>
+                    <div class="text-[11px] text-slate-600">NPSN: ${id.npsn} • ${id.address}, ${id.regency} • Kurikulum Merdeka Tahun Pelajaran ${id.academicYear}</div>
                 </div>
                 <div class="mb-4 text-center">
                     <h2 class="text-sm font-extrabold uppercase underline text-slate-900">${docTitle}</h2>
@@ -3508,22 +3780,25 @@
         }
 
         function getPdfSignatureHtml(rightRole = 'Wakasek Bidang Kurikulum') {
+            const id = schoolIdentity || DEFAULT_SCHOOL_IDENTITY;
             const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const cityLabel = id.regency.replace(/^Kab\.\s*/i, '');
+            const isWakasek = rightRole.toLowerCase().includes('wakasek');
             return `
                 <div class="grid grid-cols-2 gap-8 mt-8 pt-4 text-xs text-slate-800">
                     <div>
                         <p>Mengetahui,</p>
-                        <p class="font-bold">Kepala SMAN 1 MANONJAYA</p>
+                        <p class="font-bold">Kepala ${id.name}</p>
                         <div class="h-14"></div>
-                        <p class="font-bold underline">Dr. H. Ahmad Sanusi, M.Pd.</p>
-                        <p>NIP. 19720514 199802 1 003</p>
+                        <p class="font-bold underline">${id.principalName}</p>
+                        <p>NIP. ${id.principalNip}</p>
                     </div>
                     <div class="text-right">
-                        <p>Manonjaya, ${todayStr}</p>
+                        <p>${cityLabel}, ${todayStr}</p>
                         <p class="font-bold">${rightRole}</p>
                         <div class="h-14"></div>
-                        <p class="font-bold underline">( .................................................... )</p>
-                        <p>NIP. ............................................</p>
+                        <p class="font-bold underline">${isWakasek ? id.wakasekName : '( .................................................... )'}</p>
+                        <p>${isWakasek ? 'NIP. ' + id.wakasekNip : 'NIP. ............................................'}</p>
                     </div>
                 </div>
             `;
@@ -3629,12 +3904,13 @@
                     `<table class="w-full border-collapse text-[11px]"><thead><tr class="bg-slate-200"><th class="border border-slate-400 px-2 py-1.5">Ruang Kelas</th><th class="border border-slate-400 px-2 py-1.5">Guru Pengampu</th><th class="border border-slate-400 px-2 py-1.5">Mata Pelajaran</th></tr></thead><tbody>${rows}</tbody></table>` +
                     getPdfSignatureHtml('Guru Piket Harian');
             } else if (docType === 'ketentuan') {
+                const id = schoolIdentity || DEFAULT_SCHOOL_IDENTITY;
                 const rows = TEACHERS.map(t => {
                     const d = teacherDutiesData[t.code] || {};
                     const tugas = [d.waliKelas ? `Wali ${d.waliKelas}` : '', d.piketDay ? `Piket ${d.piketDay}` : '', d.pembina || ''].filter(Boolean).join(', ') || '-';
                     return `<tr><td class="border border-slate-400 px-2 py-1 font-mono font-bold">${t.code}</td><td class="border border-slate-400 px-2 py-1">${t.name}</td><td class="border border-slate-400 px-2 py-1">${t.subject}</td><td class="border border-slate-400 px-2 py-1">${(d.days || []).join(', ') || '-'}</td><td class="border border-slate-400 px-2 py-1">${tugas}</td></tr>`;
                 }).join('');
-                sheet.innerHTML = getPdfLetterheadHtml('SK PEMBAGIAN TUGAS MENGAJAR & TUGAS TAMBAHAN GURU', 'SMAN 1 MANONJAYA Kab. Tasikmalaya') +
+                sheet.innerHTML = getPdfLetterheadHtml('SK PEMBAGIAN TUGAS MENGAJAR & TUGAS TAMBAHAN GURU', `${id.name} ${id.regency} (NPSN: ${id.npsn})`) +
                     `<table class="w-full border-collapse text-[10px]"><thead><tr class="bg-slate-200"><th class="border border-slate-400 px-2 py-1">Kode</th><th class="border border-slate-400 px-2 py-1">Nama Guru</th><th class="border border-slate-400 px-2 py-1">Mapel</th><th class="border border-slate-400 px-2 py-1">Hari Hadir</th><th class="border border-slate-400 px-2 py-1">Tugas Tambahan</th></tr></thead><tbody>${rows}</tbody></table>` +
                     getPdfSignatureHtml();
             }
@@ -3744,3 +4020,4 @@
     </script>
 </body>
 </html>
+Menampilkan index.html.
